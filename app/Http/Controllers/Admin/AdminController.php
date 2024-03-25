@@ -6,7 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminLoginRequest;
 use App\Http\Requests\AdminRegisterRequest;
 use App\Services\Auth\AuthAdminService;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -18,6 +23,14 @@ class AdminController extends Controller
     public function __construct(AuthAdminService $adminService)
     {
         $this->_adminService = $adminService;
+    }
+
+    /**
+     * @return Application|Factory|View|\Illuminate\Foundation\Application
+     */
+    public function dashboard()
+    {
+        return view('admin.dashboard');
     }
 
     /**
@@ -43,6 +56,40 @@ class AdminController extends Controller
     public function loginAdmin(AdminLoginRequest $loginRequest)
     {
         return $this->_adminService->loginAdmin($loginRequest->validated());
+    }
+
+    /**
+     * Login admin into the system
+     *
+     * This endpoint lets you sign in an admin into the system
+     * Throws an error if the login credentials are incorrect
+     * @return Application|Factory|View|\Illuminate\Foundation\Application
+     */
+    public function pulseAdminLoginPage()
+    {
+        return view('admin.pulse-login');
+    }
+
+    /**
+     * Login admin into the system
+     *
+     * This endpoint lets you sign in an admin into the system
+     * Throws an error if the login credentials are incorrect
+     * @param Request $loginRequest
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function loginPulseAdmin(Request $loginRequest)
+    {
+        return $this->_adminService->loginPulseAdmin($loginRequest);
+    }
+
+    /**
+     * @param Request $request
+     * @return RedirectResponse
+     */
+    public function logoutPulseAdmin(Request $request)
+    {
+        return $this->_adminService->logoutPulseAdmin($request);
     }
 
     /**

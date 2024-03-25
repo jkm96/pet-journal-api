@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,6 +16,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+})->name('home');
+
+Route::group(['prefix' => 'admin', 'middleware' => 'web'], function () {
+    Route::get('pulse-login', [AdminController::class, 'pulseAdminLoginPage'])->name('admin.pulse-login');
+    Route::post('pulse-login', [AdminController::class, 'loginPulseAdmin'])->name('admin.pulse-login');
+    Route::get('dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::post('pulse-logout', [AdminController::class, 'logoutPulseAdmin'])->name('admin.pulse-logout');
 });
 
 Route::stripeWebhooks('payment-checkout-status');

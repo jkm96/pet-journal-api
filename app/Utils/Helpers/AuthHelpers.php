@@ -58,7 +58,10 @@ class AuthHelpers
         $nameToWrite = $isProfilePicture ? $initials : $name;
 
         // Define a background color and text color for the avatar
-        $bgColor = '#' . str_pad(substr(md5($name), 0, 6), 6, '0'); // Use a unique color based on the name
+        $colors = ['#17C964','#481878','#338EF7','#052814','#331029'];
+        $randomIndex = array_rand($colors);
+        $randomColor = $colors[$randomIndex];
+        $bgColor = $randomColor; //. str_pad(substr(md5($name), 0, 6), 6, '0'); // Use a unique color based on the name
         $textColor = '#ffffff';
 
         // Determine image dimensions based on whether it's a profile picture or not

@@ -8,6 +8,8 @@ use App\Utils\Helpers\AuthHelpers;
 use App\Utils\Helpers\ResponseHelpers;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthAdminService
@@ -66,5 +68,40 @@ class AuthAdminService
     {
         auth()->user()->tokens()->delete();
         return ResponseHelpers::ConvertToJsonResponseWrapper([], "logged out successfully", 200);
+    }
+
+    /**
+     * @param $loginRequest
+     * @return RedirectResponse
+     */
+    public function loginPulseAdmin($loginRequest)
+    {
+        $loginRequest->validate([
+            'username'=>'required',
+            'password'=>'required',
+        ]);
+
+        $credentials = filter_var($loginRequest['username'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        if(Auth::guard('admin')->attempt(array($credentials=>$loginRequest['username'], 'password'=>$loginRequest['password']))){
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', 'logged in successfully');
+        }
+
+        return redirect()->route('admin.pulse-login')
+            ->with('error', 'Error, login details are incorrect');
+    }
+
+    /**
+     * @param $request
+     * @return RedirectResponse
+     */
+    public function logoutPulseAdmin($request)
+    {
+        if (Auth::guard('admin')->check()){
+            Auth::guard('admin')->logout();
+        }
+        $request->session()->invalidate();
+        return redirect()->route('admin.pulse-login')->with('success', 'Logged out successfully');
     }
 }

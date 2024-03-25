@@ -2,12 +2,11 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\AddImageCorsMiddleware;
 use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\CheckPulseAuthorization;
 use App\Http\Middleware\ConvertRequestFieldsToSnakeCase;
 use App\Http\Middleware\ConvertResponseFieldsToCamelCase;
 use App\Http\Middleware\EncryptCookies;
-use App\Http\Middleware\LogHeadersMiddleware;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\TrimStrings;
@@ -47,8 +46,6 @@ class Kernel extends HttpKernel
         ValidatePostSize::class,
         TrimStrings::class,
         ConvertEmptyStringsToNull::class,
-        AddImageCorsMiddleware::class,
-        LogHeadersMiddleware::class,
     ];
 
     /**
@@ -64,6 +61,7 @@ class Kernel extends HttpKernel
             ShareErrorsFromSession::class,
             VerifyCsrfToken::class,
             SubstituteBindings::class,
+            CheckPulseAuthorization::class,
         ],
 
         'api' => [
